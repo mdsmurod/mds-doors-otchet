@@ -98,7 +98,7 @@ summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:
 .days{display:grid;gap:3px;margin-top:6px;font-size:13px;color:var(--mu);text-align:center;font-variant-numeric:tabular-nums}
 .days .off{opacity:.45}
 .days .sel{color:var(--acc);font-weight:700}
-.days.narrow span:not(.m5):not(.sel){visibility:hidden}
+
 
 .alt{background:var(--pan)}
 .rep{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
@@ -149,6 +149,35 @@ tr.sel td{background:var(--pan);font-weight:700}
 .login-err{color:#ff858c;font-size:14px;min-height:20px;margin:4px 0 8px}
 body.locked{overflow:hidden}
 body.locked>header,body.locked>section,body.locked>#toast{visibility:hidden}
+
+
+input[type="date"], #f-count {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  line-height: 24px;
+  padding: 10px 12px;
+  font-size: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+.row2 > label {
+  overflow: hidden;
+  min-width: 0;
+}
+.plot-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+.plot-scroll > .plot,
+.plot-scroll > .days {
+  min-width: 860px;
+}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -233,8 +262,10 @@ body.locked>header,body.locked>section,body.locked>#toast{visibility:hidden}
         <span><i class="dash"></i><span id="c-norm"></span></span>
       </div>
     </div>
-    <div class="plot" id="plot"></div>
-    <div class="days" id="days"></div>
+    <div class="plot-scroll">
+      <div class="plot" id="plot"></div>
+      <div class="days" id="days"></div>
+    </div>
     <p class="hint" data-t="cTap">Нажмите на день, чтобы исправить его.</p>
   </div>
 </section>
