@@ -54,9 +54,10 @@ header button:hover{background:rgba(30,167,255,.16);border-color:#1ea7ff}
 .card{background:linear-gradient(180deg,rgba(15,29,48,.96) 0%,rgba(11,21,36,.98) 100%);color:var(--ink);border:1px solid rgba(56,189,248,.2);border-radius:20px;padding:clamp(18px,2.4vw,28px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .card h2{font-size:28px;margin-bottom:14px}
 label{display:block;font-size:14px;color:var(--mu);font-weight:500}
-input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;width:100%;min-height:48px;margin-top:6px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;width:100%;min-height:48px;height:48px;margin-top:6px}
+textarea{height:auto}
 textarea{resize:vertical}
-#f-count{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+#f-count{font-size:16px;font-weight:600;height:48px;font-variant-numeric:tabular-nums}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--pan);border-radius:13px;padding:4px;gap:4px;margin:12px 0 6px}
 .seg button{min-height:42px;border:0;border-radius:10px;background:none;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
@@ -134,9 +135,9 @@ tr.sel td{background:var(--pan);font-weight:700}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}}
 
 .brand{display:flex;align-items:center;gap:14px}
-.brand img{height:44px;width:auto;display:block;flex:none}
+.brand img{height:clamp(34px,9vw,44px);width:auto;display:block;flex:none}
 .brand-txt b{display:none}
-.brand-txt span{display:block;font-size:13px;color:var(--mu)}
+.brand-txt span{display:block;font-size:clamp(10.5px,3.1vw,13px);line-height:1.25;color:var(--mu);white-space:nowrap}
 #btn-logout{margin-left:6px;font-size:14px;padding:0 12px;border-color:rgba(255,107,114,.35);color:#ff858c}
 #btn-logout:hover{background:rgba(255,107,114,.14);border-color:#ff6b72}
 #login-screen{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 20% 20%,rgba(14,165,233,.18),transparent 45%),radial-gradient(circle at 80% 80%,rgba(245,158,11,.1),transparent 40%),#050b14}
@@ -243,7 +244,6 @@ body.locked>header,body.locked>section,body.locked>#toast{visibility:hidden}
     <img id="r-img" alt="Картинка отчёта">
     <div>
       <h2 data-t="rTitle">Картинка для отчёта</h2>
-      <p class="note" data-t="rHint"></p>
       <label class="asof"><span data-t="rAsOf">Отчёт на дату</span><input type="date" id="r-date"></label>
       <div class="btns">
         <button type="button" class="pri" id="r-dl" style="width:auto;padding:0 22px" data-t="rDl">Скачать PNG</button>
@@ -280,13 +280,11 @@ body.locked>header,body.locked>section,body.locked>#toast{visibility:hidden}
     </div>
     <div>
       <h2 data-t="dTitle">Данные</h2>
-      <p class="note" data-t="dNote"></p>
       <div class="btns">
         <button type="button" class="sec" id="d-exp" data-t="dExp">Сохранить копию</button>
         <button type="button" class="sec" id="d-imp" data-t="dImp">Загрузить копию</button>
         <input type="file" id="d-file" accept=".json,application/json">
       </div>
-      <p class="note" data-t="dSeed"></p>
     </div>
   </div>
 </section>
