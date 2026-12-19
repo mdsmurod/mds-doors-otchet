@@ -384,7 +384,7 @@ const API_KEY='mds-doors-api';
 let API_URL='';
 try{API_URL=localStorage.getItem(API_KEY)||''}catch(e){}
 // Агар Apps Script URL тайёр бўлса, пастдаги қўштирноқ ичига қўйиш мумкин:
-const DEFAULT_API_URL='';
+const DEFAULT_API_URL='https://script.google.com/macros/s/AKfycby0TIQGpZuRhUaToM0KiF0Wbpsar_L7nGOpq69zlfoUmRKj62BSq9UQYeCYuWzHyTS9cQ/exec';
 if(!API_URL&&DEFAULT_API_URL)API_URL=DEFAULT_API_URL;
 const SEED={v:1,months:{
  '2026-11':{plan:5000,days:25,norm:null,mark:{},counts:{2:130,3:87,4:162,5:112,6:163,7:173,9:258,10:202,11:200,12:195,13:93,14:79,16:227,17:238,18:213,19:262,20:164,21:204,23:177,24:176,25:149,26:219,27:156,28:109,30:155}},
