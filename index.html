@@ -321,7 +321,12 @@ body.viewer tbody tr{cursor:default}
     </div>
     <div>
       <h2 data-t="dTitle">Данные</h2>
+      <label style="margin-top:8px"><span>Google Sheets Apps Script URL</span><input id="api-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
       <div class="btns">
+        <button type="button" class="sec" id="api-save">Улаш / Сақлаш</button>
+        <button type="button" class="sec" id="api-pull">Янгилаш (Google)</button>
+      </div>
+      <div class="btns" style="margin-top:10px">
         <button type="button" class="sec" id="d-exp" data-t="dExp">Сохранить копию</button>
         <button type="button" class="sec" id="d-imp" data-t="dImp">Загрузить копию</button>
         <input type="file" id="d-file" accept=".json,application/json">
@@ -375,6 +380,12 @@ document.getElementById('btn-logout').addEventListener('click',()=>{
 });
 
 const KEY='mds-doors-v1', LKEY='mds-doors-lang';
+const API_KEY='mds-doors-api';
+let API_URL='';
+try{API_URL=localStorage.getItem(API_KEY)||''}catch(e){}
+// Агар Apps Script URL тайёр бўлса, пастдаги қўштирноқ ичига қўйиш мумкин:
+const DEFAULT_API_URL='';
+if(!API_URL&&DEFAULT_API_URL)API_URL=DEFAULT_API_URL;
 const SEED={v:1,months:{
  '2026-11':{plan:5000,days:25,norm:null,mark:{},counts:{2:130,3:87,4:162,5:112,6:163,7:173,9:258,10:202,11:200,12:195,13:93,14:79,16:227,17:238,18:213,19:262,20:164,21:204,23:177,24:176,25:149,26:219,27:156,28:109,30:155}},
  '2026-12':{plan:3000,days:19,norm:null,mark:{},counts:{1:97,2:102,3:81,4:51,5:133,7:129,8:170,9:102,10:128,11:143,12:148,14:17,15:198,16:82,17:156}}
@@ -461,7 +472,33 @@ function t(k,o){const v=(T[L]&&T[L][k]!=null)?T[L][k]:T.ru[k];if(typeof v!=='str
 
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.months&&typeof s.months==='object')return s}catch(e){}return JSON.parse(JSON.stringify(SEED))}
 let S=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  pushCloud();
+}
+let pushTimer=0;
+function pushCloud(){
+  if(!API_URL||CURRENT_ROLE!=='admin')return;
+  clearTimeout(pushTimer);
+  pushTimer=setTimeout(()=>{
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(S)})
+      .catch(()=>{});
+  },400);
+}
+function pullCloud(showMsg){
+  if(!API_URL)return;
+  fetch(API_URL+'?t='+Date.now())
+    .then(r=>r.json())
+    .then(o=>{
+      if(o&&o.months&&typeof o.months==='object'){
+        S=o;
+        try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+        render();
+        if(showMsg)toast('Google Sheets дан янгиланди');
+      }
+    })
+    .catch(()=>{if(showMsg)toast('Google Sheets билан боғланиб бўлмади')});
+}
 
 function offDay(y,m,d,mark){const k=mark&&mark[d];return k==='off'?true:k==='work'?false:dow(y,m,d)===0}
 function calWork(y,m,mark){let n=0;for(let d=1;d<=dim(y,m);d++)if(!offDay(y,m,d,mark))n++;return n}
@@ -890,6 +927,19 @@ $('d-file').addEventListener('change',e=>{
   rd.readAsText(f);
 });
 $('t-undo').addEventListener('click',()=>{undo()});
+
+const apiIn=$('api-url');
+if(apiIn){
+  apiIn.value=API_URL;
+  $('api-save').addEventListener('click',()=>{
+    API_URL=apiIn.value.trim();
+    try{localStorage.setItem(API_KEY,API_URL)}catch(e){}
+    if(API_URL){toast('URL сақланди — юборилмоқда...');pushCloud();setTimeout(()=>pullCloud(true),1200)}
+    else toast('URL тозаланди');
+  });
+  $('api-pull').addEventListener('click',()=>pullCloud(true));
+}
+if(API_URL)setTimeout(()=>pullCloud(false),300);
 
 /* старт */
 const N0=now();
